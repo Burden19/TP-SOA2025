@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AgenceTourisme nom="ExploreTunisia" localisation="Sousse">
+    <Hotels>
+        <Hotel id="H001">
+            <Nom>Hotel El Mouradi</Nom>
+            <Ville>Hammamet</Ville>
+            <Categorie>4 étoiles</Categorie>
+            <Chambres>
+                <Chambre numero="101">
+                    <Type>Double</Type>
+                    <PrixParNuit>180</PrixParNuit>
+                </Chambre>
+                <Chambre numero="102">
+                    <Type>Suite</Type>
+                    <PrixParNuit>250</PrixParNuit>
+                </Chambre>
+            </Chambres>
+        </Hotel>
+
+        <Hotel id="H002">
+            <Nom>Royal Azur</Nom>
+            <Ville>Nabeul</Ville>
+            <Categorie>5 étoiles</Categorie>
+            <Chambres>
+                <Chambre numero="201">
+                    <Type>Simple</Type>
+                    <PrixParNuit>150</PrixParNuit>
+                </Chambre>
+                <Chambre numero="202">
+                    <Type>Double</Type>
+                    <PrixParNuit>190</PrixParNuit>
+                </Chambre>
+            </Chambres>
+        </Hotel>
+    </Hotels>
+
+    <Clients>
+        <Client id="C001">
+            <Nom>Ben Ali</Nom>
+            <Prenom>Sami</Prenom>
+            <Nationalite>Tunisienne</Nationalite>
+        </Client>
+        <Client id="C002">
+            <Nom>Martin</Nom>
+            <Prenom>Julie</Prenom>
+            <Nationalite>Française</Nationalite>
+        </Client>
+    </Clients>
+
+</AgenceTourisme>
