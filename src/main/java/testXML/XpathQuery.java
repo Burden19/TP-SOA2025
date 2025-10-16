@@ -5,6 +5,11 @@ import org.w3c.dom.NodeList;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.XMLConstants;
 import javax.xml.xpath.*;
 import java.io.File;
 import java.util.Scanner;
@@ -12,9 +17,16 @@ import java.util.Scanner;
 public class XpathQuery {
 
     public static void main(String[] args) {
-        try {
+        File xmlFile = new File("src/main/resources/tourisme.xml");
+        File xsdFile = new File("src/main/resources/tourisme.xsd");
 
-            File xmlFile = new File("src/main/resources/tourisme.xml");
+
+        if (!validateXMLSchema(xsdFile, xmlFile)) {
+            System.out.println(" Validation XML échouée. Arrêt du programme.");
+            return;
+        }
+
+        try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document doc = builder.parse(xmlFile);
@@ -32,7 +44,7 @@ public class XpathQuery {
                 String query = scanner.nextLine().trim();
 
                 if (query.equalsIgnoreCase("exit")) {
-                    System.out.println("👋 Fin du programme.");
+                    System.out.println(" Fin du programme.");
                     break;
                 }
 
@@ -57,6 +69,19 @@ public class XpathQuery {
 
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public static boolean validateXMLSchema(File xsdFile, File xmlFile) {
+        try {
+            SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+            Schema schema = factory.newSchema(xsdFile);
+            Validator validator = schema.newValidator();
+            validator.validate(new StreamSource(xmlFile));
+            return true;
+        } catch (Exception e) {
+            System.out.println("Erreur de validation : " + e.getMessage());
+            return false;
         }
     }
 }

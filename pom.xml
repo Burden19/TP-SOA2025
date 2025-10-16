@@ -15,7 +15,6 @@
     </properties>
     <dependencies>
 
-        <!-- Librairie pour la manipulation XML (DOM, SAX, XPath) -->
         <dependency>
             <groupId>xerces</groupId>
             <artifactId>xercesImpl</artifactId>

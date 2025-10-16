@@ -16,7 +16,6 @@
                 </Chambre>
             </Chambres>
         </Hotel>
-
         <Hotel id="H002">
             <Nom>Royal Azur</Nom>
             <Ville>Nabeul</Ville>
@@ -33,7 +32,6 @@
             </Chambres>
         </Hotel>
     </Hotels>
-
     <Clients>
         <Client id="C001">
             <Nom>Ben Ali</Nom>
